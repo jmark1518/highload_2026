@@ -1050,11 +1050,11 @@ flowchart TD
 |---|---|---|---|
 | **Kubernetes worker** | 32 vCPU / 64 GB RAM / 200 GB SSD | 3 | Схема N+1. Обработка TLS в NGINX и микросервисы. Данные не хранят. |
 | **PostgreSQL (Критичный)** | 16 vCPU / 64 GB RAM / 2 TB NVMe | 5 | 1 Leader + 2 Sync + 2 Async. 64 ГБ нужны для индексов в RAM. |
-| **PostgreSQL (Стандарт)** | 8 vCPU / 32 GB RAM / 200 GB NVMe | 3 | 1 Leader + 1 Sync + 1 Async. База профилей (25 ГБ данных). |
+| **PostgreSQL (Стандарт)** | 8 vCPU / 32 GB RAM / 200 GB NVMe | 3 | 1 Leader + 1 Sync + 1 Async. База профилей. |
 | **PostgreSQL (Справочники)** | 4 vCPU / 16 GB RAM / 200 GB NVMe | 3 | 1 Leader + 2 Async. Маленькие таблицы (клиники, врачи). |
 | **Redis Sentinel** | 4 vCPU / 16 GB RAM / 100 GB SSD | 3 | 1 Master + 2 Replica (сессии и токены). |
 | **L4-балансировщик (HAProxy)** | 4 vCPU / 8 GB RAM / 50 GB SSD | 2 | Active-Active + VIP (Keepalived). Только TCP-пакеты. |
-| **MinIO (S3)** | 8 vCPU / 16 GB RAM / 10 TB HDD | 4 | Erasure Coding (EC:2). Дешевое хранение PDF. |
+| **MinIO (S3)** | 8 vCPU / 16 GB RAM / 10 TB HDD | 4 | Дешевое хранение PDF. |
 | **Мониторинг и логи** | 4 vCPU / 16 GB RAM / 500 GB SSD | 2 | Prometheus + Loki + Grafana. |
 
 ### 11.3. Выбор хостинг-провайдера
